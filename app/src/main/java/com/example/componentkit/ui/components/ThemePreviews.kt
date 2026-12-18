@@ -99,3 +99,31 @@ private fun KitCardPreview() {
         }
     }
 }
+
+@Preview(name = "Light", showBackground = true)
+@Composable
+private fun KitSearchBarLightPreview() {
+    AppTheme(dynamicColor = false) {
+        KitSearchBar(
+            query = "Chip",
+            onQueryChange = {},
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Preview(
+    name = "Dark",
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+private fun KitSearchBarDarkPreview() {
+    AppTheme(dynamicColor = false) {
+        KitSearchBar(
+            query = "",
+            onQueryChange = {},
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
