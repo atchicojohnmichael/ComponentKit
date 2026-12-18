@@ -27,11 +27,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             var useDynamic by rememberSaveable { mutableStateOf(true) }
             AppTheme(dynamicColor = useDynamic) {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    ComponentShowcaseScreen()
-                }
+                ComponentShowcaseScreen(
+                    useDynamic = useDynamic,
+                    onDynamicChange = { useDynamic = it }
+                )
             }
         }
+
 
     }
 }
