@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.componentkit.ui.theme.AppTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.example.componentkit.ui.showcase.ComponentShowcaseScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,12 +27,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             var useDynamic by rememberSaveable { mutableStateOf(true) }
             AppTheme(dynamicColor = useDynamic) {
-                Surface {
-                    Text(
-                        "Component Kit",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    ComponentShowcaseScreen()
                 }
             }
         }
